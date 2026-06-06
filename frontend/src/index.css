@@ -1,0 +1,160 @@
+:root {
+  --vs-bg: #f1f5f9;
+  --vs-surface: #ffffff;
+  --vs-border: #e2e8f0;
+  --vs-primary: #6366f1;
+  --vs-primary-dark: #4f46e5;
+  --vs-text: #0f172a;
+  --vs-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--vs-bg);
+  color: var(--vs-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.vs-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Toolbar */
+.vs-toolbar {
+  background: var(--vs-surface);
+  border-bottom: 1px solid var(--vs-border);
+  padding: 14px 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.vs-toolbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vs-toolbar__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--vs-primary), var(--vs-primary-dark));
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+}
+
+.vs-toolbar__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vs-toolbar__subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--vs-muted);
+}
+
+.vs-toolbar__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Draggable node chips */
+.vs-draggable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  border-left: 3px solid var(--vs-accent, var(--vs-primary));
+  cursor: grab;
+  user-select: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vs-text);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.vs-draggable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+.vs-draggable__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--vs-accent, var(--vs-primary)) 16%, transparent);
+  color: var(--vs-accent, var(--vs-primary));
+}
+
+/* Canvas */
+.vs-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.vs-canvas .react-flow {
+  background: var(--vs-bg);
+}
+
+/* Submit bar */
+.vs-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--vs-surface);
+  border-top: 1px solid var(--vs-border);
+}
+
+.vs-submit__button {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--vs-primary), var(--vs-primary-dark));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.vs-submit__button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
+}
+
+.vs-submit__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
